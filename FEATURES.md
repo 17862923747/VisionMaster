@@ -300,7 +300,7 @@ PLC 发来换型指令时，正在检测的这一件仍需用原配方做完。�
 | 项目需求 | visionstudio | 海康 VM 4.4.0 工控机版 |
 | --- | --- | --- |
 | 客户指定工控机系统 | Windows 和 Ubuntu 有原生版本，国产麒麟可按项目适配。 | [运行环境](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-5CC017AA-BB74-4EBC-AF38-165CE79CE7DB.html)列出 64 位 Windows 7、10、11。 |
-| 从 2 台相机扩到 6 台 | 同一台工控机无需因增加相机升级授权。单机授权包含边缘学习、深度学习和脚本。实际路数取决于硬件、带宽和节拍。 | [授权型号](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-AC477FDB-59DE-4EB6-BB62-7A8E701057A6.html)有 2 路、4 路和不限路数之分，学习模块与脚本权限也随型号变化。 |
+| 从 2 台相机扩到 6 台 | 单机授权不限相机路数，包含深度学习和边缘学习。实际路数取决于硬件、带宽和节拍。 | [授权型号](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-AC477FDB-59DE-4EB6-BB62-7A8E701057A6.html)有 2 路、4 路和不限路数之分，学习模块与脚本权限也随型号变化。 |
 | 以设备厂品牌交付 | 自定义名称、图标和服务信息，覆盖工程编辑器、启动页、生产视图与离线帮助。 | 支持在[运行界面](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-4E323512-9B92-40AE-A645-521D823F6693.html)添加 Logo、修改[导出程序](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-8213F2C0-F5EC-4DED-A787-5827F3A167E8.html)的名称和图标。上述章节未列出编辑器整体换牌。 |
 | 复用已训练的模型 | 直接加载 YOLO26 导出的对应任务 ONNX 模型，在本机推理。 | [深度学习目标检测](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-985E5FE9-B7CB-4DEA-8799-925505DC05AF.html)介绍 VisionTrain 或 AI 训练平台生成的模型，未列出直接导入 YOLO26 ONNX。 |
 | AGV 到站后校正抓取点 | 完成[手眼标定与示教](#手眼标定与工位重定位)后，拍一次定位标记，结合机器人拍照时的位姿，批量计算抓取与预抓取的 6D 位姿。 | [标定](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-77CAFA2C-CD7B-47FA-9282-23E84CE70B1D.html)介绍 N 点、平移旋转及映射等工具，未列出上述整套工位重定位流程。 |
