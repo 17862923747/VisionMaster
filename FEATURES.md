@@ -1,10 +1,15 @@
 # visionstudio · 功能图鉴与应用案例
 
-[返回产品首页](README.md) · [乐瞳视觉官网](https://101.201.121.227:30300/) · [下载与激活](https://101.201.121.227:30300/#download)
+[返回产品首页](README.md) · [部署与定制](#部署与定制) · [海康 VM 选型对比](#与海康-visionmaster-怎么选) · [联系试用](#联系试用)
 
-**Windows 4.4.7** 提供 13 类、84 个可拖拽工具。**Linux 3.0.3** 面向 Ubuntu 22.04 x86_64，独立更新。下文以 Windows 版为准，工作台、丝印、诊断、Python、离线帮助和模块图鉴均取自 4.4.7，部分场景保留早期版本的演示画面。
+[丝印检测](#从一处缺墨看检测流程) · [定位与测量](#检测测量与识别) · [学习与分拣](#边缘学习与深度学习) · [标定与机器人](#标定对位与机器人引导) · [相机与 PLC](#接入现有产线) · [生产与交付](#生产与交付) · [13 类模块图鉴](#模块图鉴)
 
-[丝印检测](#从一处缺墨看检测流程) · [定位与测量](#检测测量与识别) · [学习与分拣](#边缘学习与深度学习) · [标定与机器人](#标定对位与机器人引导) · [相机与 PLC](#接入现有产线) · [生产与交付](#生产与交付) · [13 类模块图鉴](#模块图鉴) · [海康 VisionMaster 选型对照](#与海康-visionmaster-怎么选) · [联系试用](#联系试用)
+## 部署与定制
+
+- **Windows 与 Ubuntu 原生部署。** Windows 4.4.7 面向 64 位工控机，Linux 3.0.3 面向 Ubuntu 22.04 x86_64。两版独立更新。下文以 Windows 版为准，工作台、丝印、诊断、Python、离线帮助及 13 类 84 个工具的图鉴取自 4.4.7，部分案例沿用早期版本画面。
+- **国产麒麟按项目适配。** 提供麒麟系统版本、CPU 架构和相机型号后，可针对目标工控机核对驱动、推理环境和实际检测节拍。
+- **设备厂可用自有品牌交付。** [更换整套软件的品牌信息](#集成商品牌与现场维护)，按设备定制操作界面、通信协议及 MES 接口。
+- **保留自己的算法。** 用 [Python 节点](#用-python-接入自己的工艺规则)编写工艺逻辑，或将已有 C++ 算法封装成可拖拽的算子。独立算子 SDK 按客户端版本和架构另行提供。
 
 ## 从一处缺墨看检测流程
 
@@ -288,19 +293,23 @@ PLC 发来换型指令时，正在检测的这一件仍需用原配方做完。�
 
 ## 与海康 VisionMaster 怎么选
 
-海康机器人 VisionMaster（VM）和 visionstudio 都支持拖拽搭建定位、测量、识别与检测流程。打样时可以让两款软件处理同一批良品、临界样品和不良品，观察它们如何解释一次判定，再看与现有产线的适配。[海康机器人 VM 官方产品资料](https://www.hikrobotics.com/cn/machinevision/visionmaster/)
+两款平台都能用图形化流程做定位、测量、识别和检测。设备选型时，可以先看目标系统、相机扩容成本，以及团队已有的模型和工艺能否直接复用。
 
-| 现场选型问题 | visionstudio 可以怎样验收 |
-| --- | --- |
-| 零件转了位置，还能量对地方吗？ | 旋转样件，核对匹配轮廓、跟随的卡尺及标注的测量位置。用已知尺寸独立核验，记录漏检、误判和完整流程节拍。 |
-| 换了型号或工装，谁来调整？ | 让 PLC 在运行中发一次换型指令，核对本轮与下一轮各自使用的工程。对机器人项目，再换一次工装位置，检查多个示教点的计算结果。 |
-| 故障交给下一班，能给出哪些证据？ | 给质检一件已留图的 NG 产品，复核当时的图像和模块值。给工程师一个改过的阈值，按单位和账号查两次试调与最终保存的差异。海康 VM V4.4.0 手册可对照其角色权限及运行日志。[权限设置](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-561B6DAE-3460-47CB-83CB-78743E8FCA9B.html) · [日志说明](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-60443F51-F0DE-40E3-AF59-F0F1D53A2D5D.html) |
-| 工控机要用什么系统？ | visionstudio 有 Windows 和 Ubuntu x86_64 构建，国产麒麟项目可按具体系统、相机驱动与推理后端验证。海康 VM V4.4.0 的工控机软件手册列出 64 位 Windows 7、10、11。[VM 运行环境](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-5CC017AA-BB74-4EBC-AF38-165CE79CE7DB.html) |
+以下对照以 **visionstudio Windows 4.4.7** 的功能和 **海康机器人 VisionMaster [4.4.0 工控机版](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-B9C27C99-B36D-42C2-A803-A8F58EA16412.html)** 的公开手册为准。海康一栏的“未列出”仅指对应章节，其他版本、定制开发和第三方插件需另行确认。
 
-平台采用 C++、Qt 6、OpenCV、OpenVINO 和 ONNX Runtime。
+| 项目需求 | visionstudio | 海康 VM 4.4.0 工控机版 |
+| --- | --- | --- |
+| 客户指定工控机系统 | Windows 和 Ubuntu 有原生版本，国产麒麟可按项目适配。 | [运行环境](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-5CC017AA-BB74-4EBC-AF38-165CE79CE7DB.html)列出 64 位 Windows 7、10、11。 |
+| 从 2 台相机扩到 6 台 | 同一台工控机无需因增加相机升级授权。单机授权包含边缘学习、深度学习和脚本。实际路数取决于硬件、带宽和节拍。 | [授权型号](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-AC477FDB-59DE-4EB6-BB62-7A8E701057A6.html)有 2 路、4 路和不限路数之分，学习模块与脚本权限也随型号变化。 |
+| 以设备厂品牌交付 | 自定义名称、图标和服务信息，覆盖工程编辑器、启动页、生产视图与离线帮助。 | 支持在[运行界面](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-4E323512-9B92-40AE-A645-521D823F6693.html)添加 Logo、修改[导出程序](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-8213F2C0-F5EC-4DED-A787-5827F3A167E8.html)的名称和图标。上述章节未列出编辑器整体换牌。 |
+| 复用已训练的模型 | 直接加载 YOLO26 导出的对应任务 ONNX 模型，在本机推理。 | [深度学习目标检测](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-985E5FE9-B7CB-4DEA-8799-925505DC05AF.html)介绍 VisionTrain 或 AI 训练平台生成的模型，未列出直接导入 YOLO26 ONNX。 |
+| AGV 到站后校正抓取点 | 完成[手眼标定与示教](#手眼标定与工位重定位)后，拍一次定位标记，结合机器人拍照时的位姿，批量计算抓取与预抓取的 6D 位姿。 | [标定](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-77CAFA2C-CD7B-47FA-9282-23E84CE70B1D.html)介绍 N 点、平移旋转及映射等工具，未列出上述整套工位重定位流程。 |
+| 跨班次排查参数变动 | 通过[工程操作历史](#工程操作历史)按单位、人员、模块查询参数修改前后值与保存状态，支持导出。 | 手册介绍了[角色权限](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-561B6DAE-3460-47CB-83CB-78743E8FCA9B.html)、[运行日志与撤销历史](https://pinfo.hikrobotics.com/hkws/unzip/20260602153721_99404_doc/index.html?guid=GUID-60443F51-F0DE-40E3-AF59-F0F1D53A2D5D.html)，未列出按单位和人员查询参数前后值的记录。 |
+
+**带样件对比时**，建议两边使用同一批良品、临界样品和缺陷原图，记录漏检、误判和整套流程耗时。机器人项目可以再移动一次工装，核对多个已示教抓取点的计算结果。
 
 ## 联系试用
 
-从[乐瞳视觉官网下载完整包](https://101.201.121.227:30300/#download)，解压后在 Windows 打开 `bin/VisionStudio.exe`，在 Linux 解压目录运行 `./run.sh`。首次启动时，联系李经理获取授权码。激活后按 **F1**，从「试跑越线计数」开始，使用随包样图完成第一次检测。
+**微信 / 电话　`17862923747`**　请注明「visionstudio 试用」和目标系统，获取对应版本与试用授权。
 
-**微信 / 电话　`17862923747`**，请注明「visionstudio 试用」或具体检测项目。
+解压后，Windows 打开 `bin/VisionStudio.exe`，Linux 在解压目录运行 `./run.sh`。Windows 版激活后按 **F1**，从「试跑越线计数」开始，无需接相机即可用随包样图完成第一次检测。
